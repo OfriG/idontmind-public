@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>לא משנה לי</title>
+<script>
+  // Fill these in once the app is live in each store.
+  var IOS = ''; // e.g. https://apps.apple.com/app/id0000000000
+  var ANDROID = 'https://play.google.com/store/apps/details?id=com.ofri.idontmind';
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  var target = isIOS ? IOS : /Android/.test(ua) ? ANDROID : '';
+  if (target) location.replace(target);
+</script>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #FFFAF5; color: #2B2520;
+         font-family: system-ui, -apple-system, "Segoe UI", sans-serif; text-align: center; }
+  main { padding: 32px; max-width: 420px; }
+  h1 { color: #E0606A; font-size: 40px; margin: 0 0 8px; }
+  p { font-size: 18px; line-height: 1.5; margin: 0 0 24px; }
+  a { display: block; margin: 12px 0; padding: 16px; border-radius: 999px; background: #1A7D8C; color: #fff;
+      text-decoration: none; font-weight: 700; font-size: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>לא משנה לי</h1>
+  <p>ההחלטה הכי קשה של היום, בסיבוב אחד.</p>
+  <a id="ios" href="#">להורדה ב-App Store</a>
+  <a id="android" href="#">להורדה ב-Google Play</a>
+</main>
+<script>
+  document.getElementById('ios').href = IOS || '#';
+  document.getElementById('android').href = ANDROID;
+  if (!IOS) document.getElementById('ios').style.display = 'none';
+</script>
+</body>
+</html>
